@@ -64,7 +64,6 @@ nav {
 
 nav a {
   text-decoration: none;
-  color: #1f2937;
 }
 
 .btn-moodle {
@@ -73,6 +72,7 @@ nav a {
   padding: 8px 14px;
   border-radius: 6px;
   font-weight: bold;
+  text-decoration: none;
 }
 
 /* Carrusel */
@@ -224,8 +224,6 @@ nav a {
 
 .enlace-curso {
   text-decoration: none;
-  color: #1d4ed8;
-  font-weight: bold;
 }
 
 /* Pie de página */
@@ -263,10 +261,29 @@ nav a {
 }
 
 .footer-enlaces a {
-  color: #93c5fd;
   text-decoration: none;
 }
 
 .footer-enlaces a:hover {
   text-decoration: underline;
+}
+
+/* Color general para enlaces (legible en fondos claros y oscuros) */
+a:not(.btn-moodle) {
+  color: #0284c7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:not(.btn-moodle):hover {
+  text-decoration: underline;
+}
+
+/* En fondos oscuros (como el footer), aclara el tono para mejor contraste */
+.pie-pagina a {
+  color: #38bdf8;
+}
+
+.pie-pagina a:hover {
+  color: #7dd3fc;
 }
