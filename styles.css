@@ -117,14 +117,26 @@ nav a {
   font-weight: bold;
 }
 
-.icono-decorativo::before {
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: #1f2937;
+}
+
+.marca::before {
   content: "school";
   font-family: "Material Symbols Outlined";
   font-weight: normal;
   font-style: normal;
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1;
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 6px;
+  color: #1d4ed8;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
 }
