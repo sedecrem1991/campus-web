@@ -75,16 +75,17 @@ nav a {
   text-decoration: none;
 }
 
-/* Carrusel */
+/* Carrusel a ancho completo con franja azul solo detrás */
 .carrusel {
-  margin-top: 20px;
+  width: 100%;
+  background-color: #7dd3fc;
+  padding: 20px 0;
 }
 
 .contenedor-carrusel {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 20px;
-  background-color: #7dd3fc;
+  padding: 0 20px;
 }
 
 .carrusel-ventana {
@@ -184,11 +185,21 @@ nav a {
   background: #ffffff;
 }
 
-/* Filtros y catálogo de cursos */
+/* Título y catálogo de cursos */
+.seccion-cursos {
+  margin-top: 12px;
+}
+
+.titulo-seccion {
+  font-size: 1.35rem;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
 .controles {
   display: flex;
   gap: 10px;
-  margin: 24px 0 18px;
+  margin: 18px 0;
   flex-wrap: wrap;
 }
 
@@ -293,15 +304,4 @@ a:not(.btn-moodle):hover {
 
 .pie-pagina a:hover {
   color: #7dd3fc;
-}
-
-/* Título de la sección del catálogo */
-.seccion-cursos {
-  margin-top: 32px;
-}
-
-.titulo-seccion {
-  font-size: 1.35rem;
-  color: #1f2937;
-  margin-bottom: 6px;
 }
