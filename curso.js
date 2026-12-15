@@ -100,9 +100,7 @@ fetch("./cursos.json")
           <span class="ruta-etiqueta">${cursoEncontrado.categoria} · ${modalidadTexto}</span>
           <h2>${cursoEncontrado.titulo}</h2>
           <p class="ruta-descripcion">${descripcionTexto}</p>
-          <div class="curso-acciones">
-            <a class="btn-moodle" href="${destinoMoodle}" target="_blank" rel="noopener">Entrar al aula en Moodle ↗</a>
-            <a href="index.html#cursos">← Volver al catálogo</a>
+          <div class="curso-acciones">            
           </div>
         </div>
         <div class="curso-imagen-caja">
