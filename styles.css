@@ -116,3 +116,15 @@ nav a {
   color: #1d4ed8;
   font-weight: bold;
 }
+
+.icono-decorativo::before {
+  content: "school";
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
