@@ -16,7 +16,6 @@ body {
   max-width: 1000px;
   margin: 0 auto;
   padding: 20px;
-  background-color: #7dd3fc;
 }
 
 /* Encabezado y navegación */
@@ -79,6 +78,13 @@ nav a {
 /* Carrusel */
 .carrusel {
   margin-top: 20px;
+}
+
+.contenedor-carrusel {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #7dd3fc;
 }
 
 .carrusel-ventana {
