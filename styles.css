@@ -577,4 +577,99 @@ a:not(.btn-moodle):hover {
   .acordeon-img {
     height: 150px;
   }
+
+  /* Franja de preinscripción */
+.franja-preinscripcion {
+  margin-top: 28px;
+  background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  color: #ffffff;
+  padding: 28px 0;
+}
+
+.preinscripcion-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(300px, 2.1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.preinscripcion-etiqueta {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: #c7d2fe;
+  margin-bottom: 4px;
+}
+
+.preinscripcion-intro h2 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.preinscripcion-intro p {
+  font-size: 0.9rem;
+  color: #e0e7ff;
+}
+
+.preinscripcion-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.campo-pre {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.campo-pre label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #eef2ff;
+}
+
+.campo-pre input,
+.campo-pre select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.btn-preinscribir {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-preinscribir:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .preinscripcion-grid,
+  .preinscripcion-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-preinscribir {
+    width: 100%;
+  }
 }

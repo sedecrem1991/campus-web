@@ -1,9 +1,12 @@
 const URL_MOODLE = "https://tu-enlace-moodle.ejemplo.edu.co";
+const WHATSAPP_DESTINO = "573000000000";
 
 const contenedorCursos = document.getElementById("lista-cursos");
 const botonesFiltro = document.querySelectorAll(".filtro");
 const enlaceSuperior = document.getElementById("btn-moodle-top");
 const enlaceFooter = document.getElementById("btn-moodle-footer");
+const selectPrograma = document.getElementById("pre-programa");
+const formPreinscripcion = document.getElementById("form-preinscripcion");
 
 if (enlaceSuperior) {
   enlaceSuperior.href = URL_MOODLE;
@@ -41,6 +44,51 @@ function mostrarCursos(categoriaSeleccionada) {
   }
 }
 
+function cargarSelectorCursos() {
+  if (!selectPrograma) {
+    return;
+  }
+
+  selectPrograma.innerHTML = '<option value="">Selecciona uno</option>';
+
+  for (let i = 0; i < cursos.length; i++) {
+    const opcion = document.createElement("option");
+    opcion.value = cursos[i].id;
+    opcion.textContent = `${cursos[i].titulo} (${cursos[i].categoria})`;
+    selectPrograma.appendChild(opcion);
+  }
+}
+
+if (formPreinscripcion) {
+  formPreinscripcion.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+
+    const nombre = document.getElementById("pre-nombre").value.trim();
+    const telefono = document.getElementById("pre-telefono").value.trim();
+    const correo = document.getElementById("pre-correo").value.trim();
+    const cursoIdSeleccionado = selectPrograma ? selectPrograma.value : "";
+
+    let tituloPrograma = cursoIdSeleccionado;
+    for (let i = 0; i < cursos.length; i++) {
+      if (cursos[i].id === cursoIdSeleccionado) {
+        tituloPrograma = cursos[i].titulo;
+        break;
+      }
+    }
+
+    const textoMensaje =
+      "Hola, quiero preinscribirme en el campus virtual:\n" +
+      "• Nombre: " + nombre + "\n" +
+      "• Celular/WhatsApp: " + telefono + "\n" +
+      "• Correo: " + correo + "\n" +
+      "• Programa: " + tituloPrograma + "\n" +
+      "• ID programa: " + cursoIdSeleccionado;
+
+    const urlWhatsApp = `https://wa.me/${WHATSAPP_DESTINO}?text=${encodeURIComponent(textoMensaje)}`;
+    window.open(urlWhatsApp, "_blank", "noopener");
+  });
+}
+
 for (let i = 0; i < botonesFiltro.length; i++) {
   botonesFiltro[i].addEventListener("click", function () {
     for (let j = 0; j < botonesFiltro.length; j++) {
@@ -58,6 +106,7 @@ fetch("./cursos.json")
   .then(function (datos) {
     cursos = datos;
     mostrarCursos("Todos");
+    cargarSelectorCursos();
   })
   .catch(function () {
     contenedorCursos.innerHTML = "<p>No se pudo cargar el catálogo de cursos.</p>";
