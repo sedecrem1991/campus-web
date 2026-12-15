@@ -3,29 +3,38 @@ const URL_MOODLE = "https://tu-enlace-moodle.ejemplo.edu.co";
 const contenedorCursos = document.getElementById("lista-cursos");
 const botonesFiltro = document.querySelectorAll(".filtro");
 const enlaceSuperior = document.getElementById("btn-moodle-top");
+const enlaceFooter = document.getElementById("btn-moodle-footer");
 
 enlaceSuperior.href = URL_MOODLE;
+if (enlaceFooter) {
+  enlaceFooter.href = URL_MOODLE;
+}
 
 let cursos = [];
 
 function mostrarCursos(categoriaSeleccionada) {
   contenedorCursos.innerHTML = "";
+  let contadorVisible = 0;
 
   for (let i = 0; i < cursos.length; i++) {
     const curso = cursos[i];
 
     if (categoriaSeleccionada === "Todos" || curso.categoria === categoriaSeleccionada) {
-      const tarjeta = document.createElement("article");
-      tarjeta.className = "tarjeta";
-      tarjeta.innerHTML = `
+      contadorVisible++;
+      const numeroFormateado = String(contadorVisible).padStart(2, "0");
+
+      const fila = document.createElement("article");
+      fila.className = "fila-programa";
+      fila.innerHTML = `
+        <span class="fila-numero">${numeroFormateado}</span>
         <div>
           <span class="etiqueta">${curso.categoria} · ${curso.horas}</span>
           <h3>${curso.titulo}</h3>
           <p>Estado: ${curso.estado}</p>
         </div>
-        <a class="enlace-curso" href="${URL_MOODLE}" target="_blank" rel="noopener">Abrir en Moodle →</a>
+        <a href="${URL_MOODLE}" target="_blank" rel="noopener">Moodle ↗</a>
       `;
-      contenedorCursos.appendChild(tarjeta);
+      contenedorCursos.appendChild(fila);
     }
   }
 }

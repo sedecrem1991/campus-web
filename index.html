@@ -19,7 +19,7 @@
   </header>
 
   <section class="carrusel" aria-label="Destacados del campus">
-    <div class="contenedor">
+    <div class="contenedor-carrusel">
       <div class="carrusel-ventana">
         <div id="carrusel-pista" class="carrusel-pista"></div>
         <button id="carrusel-prev" class="carrusel-btn prev" type="button" aria-label="Imagen anterior">‹</button>
@@ -30,14 +30,21 @@
   </section>
 
   <main class="contenedor">
-    <section id="cursos" class="seccion-cursos">
-      <h2 class="titulo-seccion">Oferta académica</h2>
-      <div class="controles">
-        <button class="filtro activo" data-categoria="Todos">Todos</button>
-        <button class="filtro" data-categoria="Diplomado">Diplomados</button>
-        <button class="filtro" data-categoria="Curso">Cursos</button>
+    <section id="cursos" class="seccion-cursos ruta-programas">
+      <div class="ruta-intro">
+        <span class="ruta-etiqueta">ENCUENTRA TU RUTA</span>
+        <h2 class="titulo-seccion">Oferta académica</h2>
+        <p class="ruta-descripcion">
+          Explora los programas disponibles, filtra por categoría y entra directo a tu aula virtual en Moodle.
+        </p>
+        <div class="controles">
+          <button class="filtro activo" data-categoria="Todos">Todos</button>
+          <button class="filtro" data-categoria="Diplomado">Diplomados</button>
+          <button class="filtro" data-categoria="Curso">Cursos</button>
+        </div>
       </div>
-      <div id="lista-cursos" class="grilla-cursos"></div>
+
+      <div id="lista-cursos" class="lista-ruta"></div>
     </section>
   </main>
 

@@ -15,7 +15,7 @@ body {
 .contenedor {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 4px;
+  padding: 20px 24px;
 }
 
 /* Encabezado y navegación */
@@ -75,7 +75,7 @@ nav a {
   text-decoration: none;
 }
 
-/* Carrusel a ancho completo con franja azul solo detrás */
+/* Carrusel a ancho completo con franja detrás */
 .carrusel {
   width: 100%;
   background-color: #dee5e7;
@@ -185,21 +185,43 @@ nav a {
   background: #ffffff;
 }
 
-/* Título y catálogo de cursos */
+/* Sección de programas en dos columnas con tu paleta */
 .seccion-cursos {
-  margin-top: 12px;
+  margin-top: 16px;
+}
+
+.ruta-programas {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.6fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.ruta-etiqueta {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  margin-bottom: 6px;
 }
 
 .titulo-seccion {
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   color: #1f2937;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.ruta-descripcion {
+  color: #4b5563;
+  font-size: 0.95rem;
 }
 
 .controles {
   display: flex;
   gap: 10px;
-  margin: 18px 0;
+  margin: 18px 0 0;
   flex-wrap: wrap;
 }
 
@@ -207,6 +229,7 @@ nav a {
   padding: 8px 14px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
+  color: #1f2937;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -217,21 +240,41 @@ nav a {
   border-color: #1d4ed8;
 }
 
-.grilla-cursos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 18px;
-}
-
-.tarjeta {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 18px;
+.lista-ruta {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  border-top: 1px solid #dbeafe;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.fila-programa {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.fila-programa:last-child {
+  border-bottom: none;
+}
+
+.fila-programa:hover {
+  background: #f8fafc;
+  border-left-color: #1d4ed8;
+}
+
+.fila-numero {
+  font-weight: bold;
+  color: #1d4ed8;
+  font-size: 0.95rem;
 }
 
 .etiqueta {
@@ -240,8 +283,21 @@ nav a {
   color: #1d4ed8;
 }
 
-.enlace-curso {
-  text-decoration: none;
+.fila-programa h3 {
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin: 2px 0;
+}
+
+.fila-programa p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+@media (max-width: 768px) {
+  .ruta-programas {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Pie de página */
