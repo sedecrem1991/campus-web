@@ -52,9 +52,8 @@ fetch("./cursos.json")
     contenedorCursos.innerHTML = "<p>No se pudo cargar el catálogo de cursos.</p>";
   });
 
-  //CARRUSEL 
-
-  const diapositivas = [
+// CARRUSEL
+const diapositivas = [
   {
     imagen: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
     texto: "Formación virtual y acceso directo a Moodle"
@@ -74,7 +73,16 @@ const puntosContenedor = document.getElementById("carrusel-puntos");
 const btnPrev = document.getElementById("carrusel-prev");
 const btnNext = document.getElementById("carrusel-next");
 
+const TIEMPO_CARRUSEL = 4500;
 let indiceActual = 0;
+let temporizadorCarrusel = null;
+
+function iniciarAutoAvance() {
+  clearInterval(temporizadorCarrusel);
+  temporizadorCarrusel = setInterval(function () {
+    irADiapositiva(indiceActual + 1);
+  }, TIEMPO_CARRUSEL);
+}
 
 for (let i = 0; i < diapositivas.length; i++) {
   const slide = document.createElement("div");
@@ -114,6 +122,8 @@ function irADiapositiva(nuevoIndice) {
       puntos[i].classList.remove("activo");
     }
   }
+
+  iniciarAutoAvance();
 }
 
 btnPrev.addEventListener("click", function () {
@@ -123,6 +133,8 @@ btnPrev.addEventListener("click", function () {
 btnNext.addEventListener("click", function () {
   irADiapositiva(indiceActual + 1);
 });
+
+iniciarAutoAvance();
 
 const spanAnio = document.getElementById("anio-actual");
 if (spanAnio) {
