@@ -1,31 +1,12 @@
 const URL_MOODLE = "https://tu-enlace-moodle.ejemplo.edu.co";
 
-const cursos = [
-  {
-    titulo: "Herramientas Digitales y Entornos Virtuales",
-    categoria: "Curso",
-    horas: "40 horas",
-    estado: "Disponible"
-  },
-  {
-    titulo: "Gestión de Proyectos y Metodologías Ágiles",
-    categoria: "Diplomado",
-    horas: "120 horas",
-    estado: "Inscripciones abiertas"
-  },
-  {
-    titulo: "Análisis de Datos con Hojas de Cálculo y SQL",
-    categoria: "Curso",
-    horas: "60 horas",
-    estado: "Próximamente"
-  }
-];
-
 const contenedorCursos = document.getElementById("lista-cursos");
 const botonesFiltro = document.querySelectorAll(".filtro");
 const enlaceSuperior = document.getElementById("btn-moodle-top");
 
 enlaceSuperior.href = URL_MOODLE;
+
+let cursos = [];
 
 function mostrarCursos(categoriaSeleccionada) {
   contenedorCursos.innerHTML = "";
@@ -59,4 +40,14 @@ for (let i = 0; i < botonesFiltro.length; i++) {
   });
 }
 
-mostrarCursos("Todos");
+fetch("./cursos.json")
+  .then(function (respuesta) {
+    return respuesta.json();
+  })
+  .then(function (datos) {
+    cursos = datos;
+    mostrarCursos("Todos");
+  })
+  .catch(function () {
+    contenedorCursos.innerHTML = "<p>No se pudo cargar el catálogo de cursos.</p>";
+  });
