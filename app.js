@@ -123,3 +123,8 @@ btnPrev.addEventListener("click", function () {
 btnNext.addEventListener("click", function () {
   irADiapositiva(indiceActual + 1);
 });
+
+const spanAnio = document.getElementById("anio-actual");
+if (spanAnio) {
+  spanAnio.textContent = new Date().getFullYear();
+}
