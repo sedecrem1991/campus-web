@@ -10,5 +10,11 @@
     "categoria": "Diplomado",
     "horas": "120 horas",
     "estado": "Inscripciones abiertas"
-  }
+  },
+  {
+    "titulo": "Análisis de Datos con Hojas de Cálculo y SQL",
+    "categoria": "Diplomado",
+    "horas": "130 horas",
+    "estado": "Inscripciones abiertas"
+  }  
 ]
