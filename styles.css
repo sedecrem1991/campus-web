@@ -12,10 +12,18 @@ body {
   line-height: 1.5;
 }
 
-.contenedor {
+.contenedor,
+.contenedor-carrusel {
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.contenedor {
   padding: 20px 24px;
+}
+
+.contenedor-carrusel {
+  padding: 0 24px;
 }
 
 /* Encabezado y navegación */
@@ -62,17 +70,31 @@ nav {
   gap: 16px;
 }
 
-nav a {
-  text-decoration: none;
-}
-
 .btn-moodle {
   background: #1d4ed8;
   color: #ffffff !important;
   padding: 8px 14px;
   border-radius: 6px;
   font-weight: bold;
+}
+
+/* Enlaces universales (fondos claros y oscuros) */
+a {
+  color: #0284c7;
   text-decoration: none;
+  font-weight: bold;
+}
+
+a:not(.btn-moodle):hover {
+  text-decoration: underline;
+}
+
+.pie-pagina a {
+  color: #38bdf8;
+}
+
+.pie-pagina a:hover {
+  color: #7dd3fc;
 }
 
 /* Carrusel a ancho completo con franja detrás */
@@ -80,12 +102,6 @@ nav a {
   width: 100%;
   background-color: #dee5e7;
   padding: 20px 0;
-}
-
-.contenedor-carrusel {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
 }
 
 .carrusel-ventana {
@@ -109,7 +125,8 @@ nav a {
   position: relative;
 }
 
-.carrusel-slide img {
+.carrusel-slide img,
+.curso-imagen-caja img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -140,7 +157,7 @@ nav a {
   line-height: 1;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
   cursor: pointer;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition: color 0.2s ease;
   z-index: 2;
 }
 
@@ -185,9 +202,9 @@ nav a {
   background: #ffffff;
 }
 
-/* Sección de programas en dos columnas con tu paleta */
+/* Sección de programas en dos columnas */
 .seccion-cursos {
-  margin-top: 16px;
+  margin-top: 24px;
 }
 
 .ruta-programas {
@@ -197,12 +214,17 @@ nav a {
   align-items: start;
 }
 
+.ruta-etiqueta,
+.etiqueta,
+.fila-numero {
+  font-weight: bold;
+  color: #1d4ed8;
+}
+
 .ruta-etiqueta {
   display: inline-block;
   font-size: 0.78rem;
-  font-weight: bold;
   letter-spacing: 0.06em;
-  color: #1d4ed8;
   margin-bottom: 6px;
 }
 
@@ -221,7 +243,7 @@ nav a {
 .controles {
   display: flex;
   gap: 10px;
-  margin: 18px 0 0;
+  margin-top: 18px;
   flex-wrap: wrap;
 }
 
@@ -243,7 +265,6 @@ nav a {
 .lista-ruta {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid #dbeafe;
   border-radius: 10px;
   overflow: hidden;
   background: #ffffff;
@@ -258,8 +279,8 @@ nav a {
   padding: 16px 18px;
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
-  transition: background-color 0.2s ease, border-left-color 0.2s ease;
   border-left: 3px solid transparent;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
 }
 
 .fila-programa:last-child {
@@ -272,15 +293,11 @@ nav a {
 }
 
 .fila-numero {
-  font-weight: bold;
-  color: #1d4ed8;
   font-size: 0.95rem;
 }
 
 .etiqueta {
   font-size: 0.8rem;
-  font-weight: bold;
-  color: #1d4ed8;
 }
 
 .fila-programa h3 {
@@ -294,111 +311,19 @@ nav a {
   color: #4b5563;
 }
 
-@media (max-width: 768px) {
-  .ruta-programas {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Pie de página */
-.pie-pagina {
-  margin-top: 40px;
-  background: #111827;
-  color: #e5e7eb;
-  padding: 28px 0;
-  font-size: 0.9rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  align-items: start;
-}
-
-.footer-marca {
-  font-weight: bold;
-  font-size: 1rem;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
-
-.footer-texto,
-.footer-contacto p {
-  color: #cbd5e1;
-}
-
-.footer-enlaces {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-enlaces a {
-  text-decoration: none;
-}
-
-.footer-enlaces a:hover {
-  text-decoration: underline;
-}
-
-/* Color general para enlaces (legible en fondos claros y oscuros) */
-a:not(.btn-moodle) {
-  color: #0284c7;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-a:not(.btn-moodle):hover {
-  text-decoration: underline;
-}
-
-/* En fondos oscuros (como el footer), aclara el tono para mejor contraste */
-.pie-pagina a {
-  color: #38bdf8;
-}
-
-.pie-pagina a:hover {
-  color: #7dd3fc;
-}
-
-/* Vista de detalle de un curso en curso.html */
-#detalle-curso {
-  gap: 20px;
-  padding: 28px;
-}
-
-#detalle-curso h2 {
-  font-size: 1.5rem;
-  color: #1f2937;
-  margin: 8px 0 10px;
-}
-
-#detalle-curso p {
-  color: #4b5563;
-  margin-bottom: 14px;
-}
-
-#detalle-curso h3 {
-  font-size: 1.05rem;
-  color: #1f2937;
-  margin: 14px 0 8px;
-}
-
-#detalle-curso ul {
-  padding-left: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: #374151;
-}
-
-/* Página de detalle del curso (curso.html) */
+/* Detalle del curso (curso.html) */
 .curso-hero {
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   padding: 28px;
+}
+
+.curso-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.2fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: center;
 }
 
 .curso-hero h2 {
@@ -414,6 +339,13 @@ a:not(.btn-moodle):hover {
   gap: 18px;
   margin-top: 20px;
   flex-wrap: wrap;
+}
+
+.curso-imagen-caja {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 240px;
+  border: 1px solid #e5e7eb;
 }
 
 .curso-ficha {
@@ -450,3 +382,48 @@ a:not(.btn-moodle):hover {
   color: #cbd5e1;
 }
 
+/* Pie de página */
+.pie-pagina {
+  margin-top: 40px;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 28px 0;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.footer-marca {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.footer-texto,
+.footer-contacto p {
+  color: #cbd5e1;
+}
+
+.footer-enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Adaptabilidad en pantallas pequeñas */
+@media (max-width: 768px) {
+  .ruta-programas,
+  .curso-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .curso-imagen-caja {
+    height: 200px;
+  }
+}

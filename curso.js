@@ -1,4 +1,5 @@
 const URL_MOODLE = "https://tu-enlace-moodle.ejemplo.edu.co";
+const IMAGEN_POR_DEFECTO = "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80";
 
 const enlaceSuperior = document.getElementById("btn-moodle-top");
 const enlaceFooter = document.getElementById("btn-moodle-footer");
@@ -57,6 +58,11 @@ fetch("./cursos.json")
       modalidadTexto = cursoEncontrado.modalidad;
     }
 
+    let imagenCurso = IMAGEN_POR_DEFECTO;
+    if (cursoEncontrado.imagen) {
+      imagenCurso = cursoEncontrado.imagen;
+    }
+
     let temasHtml = "";
     if (cursoEncontrado.temario && cursoEncontrado.temario.length > 0) {
       for (let j = 0; j < cursoEncontrado.temario.length; j++) {
@@ -89,7 +95,7 @@ fetch("./cursos.json")
     }
 
     contenedorDetalle.innerHTML = `
-      <section class="curso-hero">
+      <section class="curso-hero curso-hero-grid">
         <div>
           <span class="ruta-etiqueta">${cursoEncontrado.categoria} · ${modalidadTexto}</span>
           <h2>${cursoEncontrado.titulo}</h2>
@@ -98,6 +104,9 @@ fetch("./cursos.json")
             <a class="btn-moodle" href="${destinoMoodle}" target="_blank" rel="noopener">Entrar al aula en Moodle ↗</a>
             <a href="index.html#cursos">← Volver al catálogo</a>
           </div>
+        </div>
+        <div class="curso-imagen-caja">
+          <img src="${imagenCurso}" alt="${cursoEncontrado.titulo}">
         </div>
       </section>
 
