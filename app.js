@@ -32,7 +32,7 @@ function mostrarCursos(categoriaSeleccionada) {
           <h3>${curso.titulo}</h3>
           <p>Estado: ${curso.estado}</p>
         </div>
-        <a href="${URL_MOODLE}" target="_blank" rel="noopener">Moodle ↗</a>
+        <a href="${URL_MOODLE}" target="_blank" rel="noopener">↗</a>
       `;
       contenedorCursos.appendChild(fila);
     }
