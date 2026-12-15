@@ -13,9 +13,9 @@ body {
 }
 
 .contenedor {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 20px 4px;
 }
 
 /* Encabezado y navegación */
@@ -83,9 +83,9 @@ nav a {
 }
 
 .contenedor-carrusel {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 .carrusel-ventana {
@@ -219,8 +219,8 @@ nav a {
 
 .grilla-cursos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
 }
 
 .tarjeta {
