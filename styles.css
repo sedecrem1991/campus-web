@@ -50,6 +50,8 @@ nav a {
   font-weight: bold;
 }
 
+/*PORTADA */ 
+
 .portada {
   background: #ffffff;
   padding: 32px;
@@ -61,6 +63,8 @@ nav a {
 .portada h1 {
   margin-bottom: 10px;
 }
+
+/*MENU CURSOS / DIPLOMADOS */ 
 
 .controles {
   display: flex;
@@ -134,4 +138,91 @@ nav a {
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
+}
+
+/*CARRUSELL*/ 
+
+.carrusel {
+  margin-top: 20px;
+}
+
+.carrusel-ventana {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  height: 300px;
+}
+
+.carrusel-pista {
+  display: flex;
+  height: 100%;
+  transition: transform 0.35s ease;
+}
+
+.carrusel-slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carrusel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carrusel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 20px;
+  background: rgba(17, 24, 39, 0.72);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.carrusel-btn.prev {
+  left: 12px;
+}
+
+.carrusel-btn.next {
+  right: 12px;
+}
+
+.carrusel-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.carrusel-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+}
+
+.carrusel-punto.activo {
+  background: #1d4ed8;
 }

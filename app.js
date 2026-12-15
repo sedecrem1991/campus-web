@@ -51,3 +51,75 @@ fetch("./cursos.json")
   .catch(function () {
     contenedorCursos.innerHTML = "<p>No se pudo cargar el catálogo de cursos.</p>";
   });
+
+  //CARRUSEL 
+
+  const diapositivas = [
+  {
+    imagen: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+    texto: "Formación virtual y acceso directo a Moodle"
+  },
+  {
+    imagen: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
+    texto: "Rutas de aprendizaje y programas actualizados"
+  },
+  {
+    imagen: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1000&q=80",
+    texto: "Consulta tus cursos y entra a tu aula virtual"
+  }
+];
+
+const pista = document.getElementById("carrusel-pista");
+const puntosContenedor = document.getElementById("carrusel-puntos");
+const btnPrev = document.getElementById("carrusel-prev");
+const btnNext = document.getElementById("carrusel-next");
+
+let indiceActual = 0;
+
+for (let i = 0; i < diapositivas.length; i++) {
+  const slide = document.createElement("div");
+  slide.className = "carrusel-slide";
+  slide.innerHTML = `
+    <img src="${diapositivas[i].imagen}" alt="${diapositivas[i].texto}">
+    <div class="carrusel-caption">${diapositivas[i].texto}</div>
+  `;
+  pista.appendChild(slide);
+
+  const punto = document.createElement("button");
+  punto.type = "button";
+  punto.className = i === 0 ? "carrusel-punto activo" : "carrusel-punto";
+  punto.setAttribute("aria-label", `Ir a imagen ${i + 1}`);
+  punto.addEventListener("click", function () {
+    irADiapositiva(i);
+  });
+  puntosContenedor.appendChild(punto);
+}
+
+function irADiapositiva(nuevoIndice) {
+  if (nuevoIndice < 0) {
+    indiceActual = diapositivas.length - 1;
+  } else if (nuevoIndice >= diapositivas.length) {
+    indiceActual = 0;
+  } else {
+    indiceActual = nuevoIndice;
+  }
+
+  pista.style.transform = `translateX(-${indiceActual * 100}%)`;
+
+  const puntos = document.querySelectorAll(".carrusel-punto");
+  for (let i = 0; i < puntos.length; i++) {
+    if (i === indiceActual) {
+      puntos[i].classList.add("activo");
+    } else {
+      puntos[i].classList.remove("activo");
+    }
+  }
+}
+
+btnPrev.addEventListener("click", function () {
+  irADiapositiva(indiceActual - 1);
+});
+
+btnNext.addEventListener("click", function () {
+  irADiapositiva(indiceActual + 1);
+});

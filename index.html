@@ -19,10 +19,15 @@
   </header>
 
   <main class="contenedor">
-    <section class="portada">
-      <h1>Formación virtual y acceso directo a Moodle</h1>
-      <p>Explora los programas disponibles, filtra por categoría y entra al aula virtual.</p>
+    <section class="carrusel" aria-label="Destacados del campus">
+      <div class="carrusel-ventana">
+        <div id="carrusel-pista" class="carrusel-pista"></div>
+        <button id="carrusel-prev" class="carrusel-btn prev" type="button" aria-label="Imagen anterior">‹</button>
+        <button id="carrusel-next" class="carrusel-btn next" type="button" aria-label="Imagen siguiente">›</button>
+      </div>
+      <div id="carrusel-puntos" class="carrusel-puntos"></div>
     </section>
+    
 
     <section id="cursos" class="seccion-cursos">
       <div class="controles">
