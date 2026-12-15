@@ -361,3 +361,34 @@ a:not(.btn-moodle):hover {
 .pie-pagina a:hover {
   color: #7dd3fc;
 }
+
+/* Vista de detalle de un curso en curso.html */
+#detalle-curso {
+  gap: 20px;
+  padding: 28px;
+}
+
+#detalle-curso h2 {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin: 8px 0 10px;
+}
+
+#detalle-curso p {
+  color: #4b5563;
+  margin-bottom: 14px;
+}
+
+#detalle-curso h3 {
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin: 14px 0 8px;
+}
+
+#detalle-curso ul {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #374151;
+}
