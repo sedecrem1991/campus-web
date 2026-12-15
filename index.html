@@ -1,12 +1,39 @@
+HTML
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <title>Campus Virtual - Inicio</title>
-    <link rel="stylesheet" href="styles.css">
-    </head>
-  <body>
-    <p>hola mundo</p>
-  </body> 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Virtual — Oferta Académica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor barra-nav">
+      <span class="marca">Campus Virtual</span>
+      <nav>
+        <a href="#cursos">Cursos y Diplomados</a>
+        <a id="btn-moodle-top" class="btn-moodle" href="#" target="_blank" rel="noopener">Ir a Moodle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <h1>Formación virtual y acceso directo a Moodle</h1>
+      <p>Explora los programas disponibles, filtra por categoría y entra al aula virtual.</p>
+    </section>
+
+    <section id="cursos" class="seccion-cursos">
+      <div class="controles">
+        <button class="filtro activo" data-categoria="Todos">Todos</button>
+        <button class="filtro" data-categoria="Diplomado">Diplomados</button>
+        <button class="filtro" data-categoria="Curso">Cursos</button>
+      </div>
+      <div id="lista-cursos" class="grilla-cursos"></div>
+    </section>
+  </main>
+
   <script src="app.js"></script>
+</body>
 </html>
