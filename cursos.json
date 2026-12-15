@@ -16,5 +16,11 @@
     "categoria": "Diplomado",
     "horas": "130 horas",
     "estado": "Inscripciones abiertas"
-  }  
+  },
+  {
+    "titulo": "Video con IA para Principiantes",
+    "categoria": "Curso",
+    "horas": "30 horas",
+    "estado": "Disponible"
+  }   
 ]
