@@ -392,3 +392,61 @@ a:not(.btn-moodle):hover {
   gap: 6px;
   color: #374151;
 }
+
+/* Página de detalle del curso (curso.html) */
+.curso-hero {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 28px;
+}
+
+.curso-hero h2 {
+  font-size: 1.75rem;
+  color: #1f2937;
+  margin: 6px 0 10px;
+  line-height: 1.2;
+}
+
+.curso-acciones {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.curso-ficha {
+  margin-top: 20px;
+  background: #111827;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+
+.curso-ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.ficha-etiqueta {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.curso-ficha strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.curso-ficha p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+

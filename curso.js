@@ -29,32 +29,58 @@ fetch("./cursos.json")
     }
 
     if (!cursoEncontrado) {
+      document.title = "Programa no encontrado — Campus Virtual";
       contenedorDetalle.innerHTML = `
-        <div>
-          <h2>Programa no encontrado</h2>
-          <p>No se encontró información para el curso solicitado.</p>
-        </div>
-        <div>
-          <a href="index.html#cursos">← Volver a la oferta académica</a>
-        </div>
+        <section class="curso-hero">
+          <div>
+            <span class="ruta-etiqueta">AVISO</span>
+            <h2>Programa no encontrado</h2>
+            <p class="ruta-descripcion">No se encontró información para el curso solicitado.</p>
+            <div class="curso-acciones">
+              <a class="btn-moodle" href="index.html#cursos">← Volver al catálogo</a>
+            </div>
+          </div>
+        </section>
       `;
       return;
     }
 
     document.title = `${cursoEncontrado.titulo} — Campus Virtual`;
 
-    let descripcionTexto = "Programa formativo disponible en el aula virtual.";
+    let descripcionTexto = "Programa formativo en modalidad virtual con acceso directo al aula en Moodle.";
     if (cursoEncontrado.descripcion) {
       descripcionTexto = cursoEncontrado.descripcion;
     }
 
-    let listaTemarioHtml = "";
+    let modalidadTexto = "100% Virtual";
+    if (cursoEncontrado.modalidad) {
+      modalidadTexto = cursoEncontrado.modalidad;
+    }
+
+    let temasHtml = "";
     if (cursoEncontrado.temario && cursoEncontrado.temario.length > 0) {
-      listaTemarioHtml = "<h3>Contenidos principales</h3><ul>";
       for (let j = 0; j < cursoEncontrado.temario.length; j++) {
-        listaTemarioHtml += `<li>${cursoEncontrado.temario[j]}</li>`;
+        const numTema = String(j + 1).padStart(2, "0");
+        temasHtml += `
+          <div class="fila-programa">
+            <span class="fila-numero">${numTema}</span>
+            <div>
+              <h3>${cursoEncontrado.temario[j]}</h3>
+              <p>Módulo virtual · ${cursoEncontrado.titulo}</p>
+            </div>
+          </div>
+        `;
       }
-      listaTemarioHtml += "</ul>";
+    } else {
+      temasHtml = `
+        <div class="fila-programa">
+          <span class="fila-numero">01</span>
+          <div>
+            <h3>Contenido del programa</h3>
+            <p>Consulta las actividades y recursos dentro del aula virtual.</p>
+          </div>
+        </div>
+      `;
     }
 
     let destinoMoodle = URL_MOODLE;
@@ -63,16 +89,50 @@ fetch("./cursos.json")
     }
 
     contenedorDetalle.innerHTML = `
-      <div>
-        <span class="etiqueta">${cursoEncontrado.categoria} · ${cursoEncontrado.horas} · ${cursoEncontrado.estado}</span>
-        <h2>${cursoEncontrado.titulo}</h2>
-        <p>${descripcionTexto}</p>
-        ${listaTemarioHtml}
-      </div>
-      <p>
-      <div>
-        <a class="btn-moodle" href="${destinoMoodle}" target="_blank" rel="noopener">Entrar al aula en Moodle ↗</a>
-      </div>
+      <section class="curso-hero">
+        <div>
+          <span class="ruta-etiqueta">${cursoEncontrado.categoria} · ${modalidadTexto}</span>
+          <h2>${cursoEncontrado.titulo}</h2>
+          <p class="ruta-descripcion">${descripcionTexto}</p>
+          <div class="curso-acciones">
+            <a class="btn-moodle" href="${destinoMoodle}" target="_blank" rel="noopener">Entrar al aula en Moodle ↗</a>
+            <a href="index.html#cursos">← Volver al catálogo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="curso-ficha">
+        <div class="curso-ficha-grid">
+          <div>
+            <span class="ficha-etiqueta">DURACIÓN</span>
+            <strong>${cursoEncontrado.horas}</strong>
+            <p>Estudio en entorno virtual</p>
+          </div>
+          <div>
+            <span class="ficha-etiqueta">MODALIDAD</span>
+            <strong>${modalidadTexto}</strong>
+            <p>Acceso desde plataforma Moodle</p>
+          </div>
+          <div>
+            <span class="ficha-etiqueta">ESTADO</span>
+            <strong>${cursoEncontrado.estado}</strong>
+            <p>Programa: ${cursoEncontrado.categoria}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion-cursos ruta-programas">
+        <div class="ruta-intro">
+          <span class="ruta-etiqueta">RUTA DE APRENDIZAJE</span>
+          <h3 class="titulo-seccion">Contenidos del programa</h3>
+          <p class="ruta-descripcion">
+            Estructura temática organizada para avanzar paso a paso dentro del aula virtual.
+          </p>
+        </div>
+        <div class="lista-ruta">
+          ${temasHtml}
+        </div>
+      </section>
     `;
   })
   .catch(function () {
