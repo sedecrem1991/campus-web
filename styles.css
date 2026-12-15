@@ -550,11 +550,29 @@ a:not(.btn-moodle):hover {
     height: 200px;
   }
 
-  .acordeon-cuerpo,
-  .acordeon-item.abierto .acordeon-cuerpo {
-    padding-left: 18px;
-    padding-right: 16px;
+  .acordeon-cuerpo {
+    padding: 0 16px 16px 18px;
   }
+
+  .acordeon-img {
+    height: 150px;
+  }
+}
+
+  .curso-imagen-caja {
+    height: 200px;
+  }
+
+.acordeon-cuerpo {
+  display: none;
+  padding: 0 18px 18px 70px;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+}
+
+.acordeon-item.abierto .acordeon-cuerpo {
+  display: block;
+}
 
   .acordeon-img {
     height: 150px;
