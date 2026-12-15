@@ -1,26 +1,54 @@
 [
   {
+    "id": "herramientas-digitales-entornos-virtuales",
     "titulo": "Herramientas Digitales y Entornos Virtuales",
     "categoria": "Curso",
     "horas": "40 horas",
-    "estado": "Disponible"
+    "estado": "Disponible",
+    "descripcion": "Aplicación práctica de plataformas colaborativas, gestión de archivos en la nube y entornos virtuales de aprendizaje.",
+    "temario": [
+      "Organización digital y trabajo colaborativo en la nube",
+      "Navegación y recursos básicos en el entorno virtual",
+      "Productividad y buenas prácticas digitales"
+    ]
   },
   {
+    "id": "gestion-proyectos-metodologias-agiles",
     "titulo": "Gestión de Proyectos y Metodologías Ágiles",
     "categoria": "Diplomado",
     "horas": "120 horas",
-    "estado": "Inscripciones abiertas"
+    "estado": "Inscripciones abiertas",
+    "descripcion": "Planificación, seguimiento de hitos y coordinación de equipos mediante marcos ágiles aplicados a proyectos reales.",
+    "temario": [
+      "Fundamentos de gestión de proyectos y alcance",
+      "Ciclos iterativos, tableros y seguimiento continuo",
+      "Gestión de riesgos, entregables y mejora constante"
+    ]
   },
   {
+    "id": "analisis-datos-hojas-calculo-sql",
     "titulo": "Análisis de Datos con Hojas de Cálculo y SQL",
     "categoria": "Diplomado",
     "horas": "130 horas",
-    "estado": "Inscripciones abiertas"
+    "estado": "Inscripciones abiertas",
+    "descripcion": "Limpieza, consulta y síntesis de datos operativos combinando hojas de cálculo avanzadas y sentencias SQL.",
+    "temario": [
+      "Limpieza, validación y análisis en hojas de cálculo",
+      "Consultas, filtros, agrupaciones y cruces en SQL",
+      "Construcción de reportes y indicadores para toma de decisiones"
+    ]
   },
   {
+    "id": "video-ia-principiantes",
     "titulo": "Video con IA para Principiantes",
     "categoria": "Curso",
     "horas": "30 horas",
-    "estado": "Disponible"
-  }   
+    "estado": "Disponible",
+    "descripcion": "Creación y edición básica de piezas audiovisuales apoyadas en herramientas de inteligencia artificial para comunicación y formación.",
+    "temario": [
+      "Guion corto, encuadre y preparación de recursos",
+      "Generación y apoyo visual/auditivo con IA",
+      "Montaje, subtítulos y exportación para distintos formatos"
+    ]
+  }
 ]
