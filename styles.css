@@ -109,7 +109,7 @@ a:not(.btn-moodle):hover {
 /* Carrusel a ancho completo con franja detrás */
 .carrusel {
   width: 100%;
-  background-color: #dee5e7;
+  background-color: #e2e8f0;
   padding: 20px 0;
 }
 
@@ -117,9 +117,9 @@ a:not(.btn-moodle):hover {
   position: relative;
   overflow: hidden;
   border-radius: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
   background: #ffffff;
-  height: 300px;
+  height: 440px;
   box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.14);
 }
 
@@ -153,11 +153,11 @@ a:not(.btn-moodle):hover {
 
 .carrusel-caption {
   position: absolute;
-  bottom: 32px;
+  bottom: 34px;
   left: 0;
   right: 0;
   padding: 10px 20px;
-  background: rgba(17, 24, 39, 0.72);
+  background: rgba(15, 23, 42, 0.76);
   color: #ffffff;
   font-size: 0.95rem;
 }
@@ -168,7 +168,7 @@ a:not(.btn-moodle):hover {
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.6);
   border: none;
   padding: 8px 12px;
   font-size: 2.2rem;
@@ -180,7 +180,7 @@ a:not(.btn-moodle):hover {
 }
 
 .carrusel-btn:hover {
-  color: rgba(255, 255, 255, 0.95);
+  color: #ffffff;
 }
 
 .carrusel-btn.prev {
@@ -218,6 +218,99 @@ a:not(.btn-moodle):hover {
 .carrusel-punto.activo {
   width: 36px;
   background: #ffffff;
+}
+
+/* Franja de preinscripción */
+.franja-preinscripcion {
+  margin-top: 28px;
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 28px 0;
+  border-top: 3px solid #0284c7;
+  border-bottom: 3px solid #0284c7;
+}
+
+.preinscripcion-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(300px, 2.1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.preinscripcion-etiqueta {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+  margin-bottom: 4px;
+}
+
+.preinscripcion-intro h2 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.preinscripcion-intro p {
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+.preinscripcion-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.campo-pre {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.campo-pre label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #eff6ff;
+}
+
+.campo-pre input,
+.campo-pre select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.campo-pre input:focus,
+.campo-pre select:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.btn-preinscribir {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #0284c7;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-preinscribir:hover {
+  background: #0369a1;
+  transform: translateY(-1px);
 }
 
 /* Sección de programas en dos columnas */
@@ -539,7 +632,22 @@ a:not(.btn-moodle):hover {
 }
 
 /* Adaptabilidad en pantallas pequeñas */
+@media (max-width: 960px) {
+  .preinscripcion-grid,
+  .preinscripcion-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-preinscribir {
+    width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
+  .carrusel-ventana {
+    height: 280px;
+  }
+
   .ruta-programas,
   .curso-hero-grid,
   .acordeon-contenido {
@@ -550,29 +658,11 @@ a:not(.btn-moodle):hover {
     height: 200px;
   }
 
-  .acordeon-cuerpo {
-    padding: 0 16px 16px 18px;
+  .acordeon-cuerpo,
+  .acordeon-item.abierto .acordeon-cuerpo {
+    padding-left: 18px;
+    padding-right: 16px;
   }
-
-  .acordeon-img {
-    height: 150px;
-  }
-}
-
-  .curso-imagen-caja {
-    height: 200px;
-  }
-
-.acordeon-cuerpo {
-  display: none;
-  padding: 0 18px 18px 70px;
-  background: #f8fafc;
-  border-top: 1px solid #f1f5f9;
-}
-
-.acordeon-item.abierto .acordeon-cuerpo {
-  display: block;
-}
 
   .acordeon-img {
     height: 150px;
