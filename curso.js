@@ -69,6 +69,7 @@ fetch("./cursos.json")
         <p>${descripcionTexto}</p>
         ${listaTemarioHtml}
       </div>
+      <p>
       <div>
         <a class="btn-moodle" href="${destinoMoodle}" target="_blank" rel="noopener">Entrar al aula en Moodle ↗</a>
       </div>
