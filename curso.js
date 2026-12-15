@@ -67,23 +67,58 @@ fetch("./cursos.json")
     if (cursoEncontrado.temario && cursoEncontrado.temario.length > 0) {
       for (let j = 0; j < cursoEncontrado.temario.length; j++) {
         const numTema = String(j + 1).padStart(2, "0");
+        const item = cursoEncontrado.temario[j];
+
+        let tituloTema = item;
+        let detalleTema = `Módulo virtual · ${cursoEncontrado.titulo}`;
+        let imagenTema = imagenCurso;
+
+        if (typeof item === "object" && item !== null) {
+          if (item.titulo) {
+            tituloTema = item.titulo;
+          }
+          if (item.detalle) {
+            detalleTema = item.detalle;
+          }
+          if (item.imagen) {
+            imagenTema = item.imagen;
+          }
+        }
+
         temasHtml += `
-          <div class="fila-programa">
-            <span class="fila-numero">${numTema}</span>
-            <div>
-              <h3>${cursoEncontrado.temario[j]}</h3>
-              <p>Módulo virtual · ${cursoEncontrado.titulo}</p>
+          <div class="acordeon-item">
+            <button type="button" class="acordeon-encabezado" aria-expanded="false">
+              <span class="fila-numero">${numTema}</span>
+              <span class="acordeon-titulo-grupo">
+                <strong>${tituloTema}</strong>
+                <small>Módulo virtual · ${cursoEncontrado.titulo}</small>
+              </span>
+              <span class="acordeon-icono" aria-hidden="true">+</span>
+            </button>
+            <div class="acordeon-cuerpo">
+              <div class="acordeon-contenido">
+                <img src="${imagenTema}" alt="${tituloTema}" class="acordeon-img">
+                <p>${detalleTema}</p>
+              </div>
             </div>
           </div>
         `;
       }
     } else {
       temasHtml = `
-        <div class="fila-programa">
-          <span class="fila-numero">01</span>
-          <div>
-            <h3>Contenido del programa</h3>
-            <p>Consulta las actividades y recursos dentro del aula virtual.</p>
+        <div class="acordeon-item">
+          <button type="button" class="acordeon-encabezado" aria-expanded="false">
+            <span class="fila-numero">01</span>
+            <span class="acordeon-titulo-grupo">
+              <strong>Contenido del programa</strong>
+              <small>Consulta las actividades y recursos dentro del aula virtual.</small>
+            </span>
+            <span class="acordeon-icono" aria-hidden="true">+</span>
+          </button>
+          <div class="acordeon-cuerpo">
+            <div class="acordeon-contenido">
+              <p>Las actividades y materiales se habilitan directamente en Moodle.</p>
+            </div>
           </div>
         </div>
       `;
@@ -100,7 +135,9 @@ fetch("./cursos.json")
           <span class="ruta-etiqueta">${cursoEncontrado.categoria} · ${modalidadTexto}</span>
           <h2>${cursoEncontrado.titulo}</h2>
           <p class="ruta-descripcion">${descripcionTexto}</p>
-          <div class="curso-acciones">            
+          <div class="curso-acciones">
+            <a class="btn-moodle" href="${destinoMoodle}" target="_blank" rel="noopener">Entrar al aula en Moodle ↗</a>
+            <a href="index.html#cursos">← Volver al catálogo</a>
           </div>
         </div>
         <div class="curso-imagen-caja">
@@ -141,6 +178,25 @@ fetch("./cursos.json")
         </div>
       </section>
     `;
+
+    const botonesAcordeon = contenedorDetalle.querySelectorAll(".acordeon-encabezado");
+    for (let k = 0; k < botonesAcordeon.length; k++) {
+      botonesAcordeon[k].addEventListener("click", function () {
+        const itemPadre = this.closest(".acordeon-item");
+        const estaAbierto = itemPadre.classList.contains("abierto");
+        const icono = this.querySelector(".acordeon-icono");
+
+        if (estaAbierto) {
+          itemPadre.classList.remove("abierto");
+          this.setAttribute("aria-expanded", "false");
+          if (icono) icono.textContent = "+";
+        } else {
+          itemPadre.classList.add("abierto");
+          this.setAttribute("aria-expanded", "true");
+          if (icono) icono.textContent = "−";
+        }
+      });
+    }
   })
   .catch(function () {
     contenedorDetalle.innerHTML = "<p>No se pudo cargar la información del curso.</p>";

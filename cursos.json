@@ -5,12 +5,24 @@
     "categoria": "Curso",
     "horas": "40 horas",
     "estado": "Disponible",
-    "imagen": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+    "imagen": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
     "descripcion": "Aplicación práctica de plataformas colaborativas, gestión de archivos en la nube y entornos virtuales de aprendizaje.",
     "temario": [
-      "Organización digital y trabajo colaborativo en la nube",
-      "Navegación y recursos básicos en el entorno virtual",
-      "Productividad y buenas prácticas digitales"
+      {
+        "titulo": "Organización digital y trabajo colaborativo en la nube",
+        "detalle": "Estructura de carpetas, control de versiones y edición simultánea de documentos en espacios compartidos.",
+        "imagen": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Navegación y recursos básicos en el entorno virtual",
+        "detalle": "Ubicación de materiales, entrega de tareas, participación en foros y revisión de calificaciones en el aula.",
+        "imagen": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Productividad y buenas prácticas digitales",
+        "detalle": "Seguridad básica de cuentas, respaldo de información y hábitos de estudio autónomo en línea.",
+        "imagen": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80"
+      }
     ]
   },
   {
@@ -22,9 +34,21 @@
     "imagen": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
     "descripcion": "Planificación, seguimiento de hitos y coordinación de equipos mediante marcos ágiles aplicados a proyectos reales.",
     "temario": [
-      "Fundamentos de gestión de proyectos y alcance",
-      "Ciclos iterativos, tableros y seguimiento continuo",
-      "Gestión de riesgos, entregables y mejora constante"
+      {
+        "titulo": "Fundamentos de gestión de proyectos y alcance",
+        "detalle": "Definición de objetivos, entregables, límites del proyecto y criterios de éxito en entornos virtuales.",
+        "imagen": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Ciclos iterativos, tableros y seguimiento continuo",
+        "detalle": "Organización de tareas en iteraciones cortas, revisión de avances y ajustes rápidos según retroalimentación.",
+        "imagen": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Gestión de riesgos, entregables y mejora constante",
+        "detalle": "Identificación temprana de bloqueos, control de calidad y cierre ordenado de cada etapa del módulo.",
+        "imagen": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+      }
     ]
   },
   {
@@ -33,12 +57,24 @@
     "categoria": "Diplomado",
     "horas": "130 horas",
     "estado": "Inscripciones abiertas",
-    "imagen": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+    "imagen": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
     "descripcion": "Limpieza, consulta y síntesis de datos operativos combinando hojas de cálculo avanzadas y sentencias SQL.",
     "temario": [
-      "Limpieza, validación y análisis en hojas de cálculo",
-      "Consultas, filtros, agrupaciones y cruces en SQL",
-      "Construcción de reportes y indicadores para toma de decisiones"
+      {
+        "titulo": "Limpieza, validación y análisis en hojas de cálculo",
+        "detalle": "Depuración de registros, fórmulas condicionales, tablas dinámicas y validación de consistencia.",
+        "imagen": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Consultas, filtros, agrupaciones y cruces en SQL",
+        "detalle": "Extracción de información con SELECT, WHERE, GROUP BY y uniones entre tablas para responder preguntas concretas.",
+        "imagen": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Construcción de reportes y indicadores para toma de decisiones",
+        "detalle": "Síntesis visual de resultados, métricas clave y presentación clara de hallazgos operativos.",
+        "imagen": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80"
+      }
     ]
   },
   {
@@ -47,12 +83,24 @@
     "categoria": "Curso",
     "horas": "30 horas",
     "estado": "Disponible",
-    "imagen": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+    "imagen": "https://images.unsplash.com/photo-1574717024653-61fd311b461d?auto=format&fit=crop&w=900&q=80",
     "descripcion": "Creación y edición básica de piezas audiovisuales apoyadas en herramientas de inteligencia artificial para comunicación y formación.",
     "temario": [
-      "Guion corto, encuadre y preparación de recursos",
-      "Generación y apoyo visual/auditivo con IA",
-      "Montaje, subtítulos y exportación para distintos formatos"
+      {
+        "titulo": "Guion corto, encuadre y preparación de recursos",
+        "detalle": "Estructura de mensajes breves, selección de planos y organización de materiales antes de producir.",
+        "imagen": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Generación y apoyo visual/auditivo con IA",
+        "detalle": "Apoyo en ideas, recursos visuales, narración o subtítulos manteniendo criterio editorial y claridad.",
+        "imagen": "https://images.unsplash.com/photo-1574717024653-61fd311b461d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "titulo": "Montaje, subtítulos y exportación para distintos formatos",
+        "detalle": "Ritmo de edición, sincronización de texto y exportación optimizada para aulas virtuales y redes.",
+        "imagen": "https://images.unsplash.com/photo-1536240478799-3956871507b4?auto=format&fit=crop&w=800&q=80"
+      }
     ]
   }
 ]

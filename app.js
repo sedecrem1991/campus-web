@@ -5,7 +5,9 @@ const botonesFiltro = document.querySelectorAll(".filtro");
 const enlaceSuperior = document.getElementById("btn-moodle-top");
 const enlaceFooter = document.getElementById("btn-moodle-footer");
 
-enlaceSuperior.href = URL_MOODLE;
+if (enlaceSuperior) {
+  enlaceSuperior.href = URL_MOODLE;
+}
 if (enlaceFooter) {
   enlaceFooter.href = URL_MOODLE;
 }
@@ -32,7 +34,7 @@ function mostrarCursos(categoriaSeleccionada) {
           <h3>${curso.titulo}</h3>
           <p>Estado: ${curso.estado}</p>
         </div>
-        <a href="curso.html?id=${encodeURIComponent(curso.id)}">↗</a>
+        <a href="curso.html?id=${encodeURIComponent(curso.id)}" aria-label="Ver detalle de ${curso.titulo}">↗</a>
       `;
       contenedorCursos.appendChild(fila);
     }
