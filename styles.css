@@ -8,8 +8,9 @@
 body {
   font-family: Arial, sans-serif;
   background-color: #f0f4fa;
-  color: #1f2937;
-  line-height: 1.5;
+  color: #111827;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 .contenedor,
@@ -29,7 +30,7 @@ body {
 /* Encabezado y navegación */
 .encabezado {
   background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .barra-nav {
@@ -71,11 +72,19 @@ nav {
 }
 
 .btn-moodle {
-  background: #1d4ed8;
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
   color: #ffffff !important;
-  padding: 8px 14px;
-  border-radius: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
   font-weight: bold;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-moodle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.32);
+  filter: brightness(1.04);
 }
 
 /* Enlaces universales (fondos claros y oscuros) */
@@ -107,10 +116,11 @@ a:not(.btn-moodle):hover {
 .carrusel-ventana {
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
   background: #ffffff;
   height: 300px;
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.14);
 }
 
 .carrusel-pista {
@@ -132,6 +142,13 @@ a:not(.btn-moodle):hover {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.carrusel-slide:hover img,
+.curso-hero:hover .curso-imagen-caja img,
+.acordeon-item:hover .acordeon-img {
+  transform: scale(1.04);
 }
 
 .carrusel-caption {
@@ -256,6 +273,7 @@ a:not(.btn-moodle):hover {
   color: #1f2937;
   border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .filtro.activo {
@@ -267,10 +285,11 @@ a:not(.btn-moodle):hover {
 .lista-ruta {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.1);
 }
 
 .fila-programa {
@@ -366,17 +385,29 @@ a:not(.btn-moodle):hover {
   font-size: 1.3rem;
   width: 24px;
   text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.acordeon-item.abierto .acordeon-icono {
+  transform: rotate(180deg);
 }
 
 .acordeon-cuerpo {
-  display: none;
-  padding: 0 18px 18px 70px;
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 18px 0 70px;
   background: #f8fafc;
   border-top: 1px solid #f1f5f9;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease;
+}
+
+.acordeon-cuerpo > div {
+  overflow: hidden;
 }
 
 .acordeon-item.abierto .acordeon-cuerpo {
-  display: block;
+  grid-template-rows: 1fr;
+  padding: 0 18px 18px 70px;
 }
 
 .acordeon-contenido {
@@ -390,7 +421,7 @@ a:not(.btn-moodle):hover {
 .acordeon-img {
   height: 100px;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
 }
 
 .acordeon-contenido p {
@@ -401,9 +432,10 @@ a:not(.btn-moodle):hover {
 /* Detalle del curso (curso.html) */
 .curso-hero {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 28px;
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
 }
 
 .curso-hero-grid {
@@ -414,7 +446,7 @@ a:not(.btn-moodle):hover {
 }
 
 .curso-hero h2 {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   color: #1f2937;
   margin: 6px 0 10px;
   line-height: 1.2;
@@ -429,18 +461,19 @@ a:not(.btn-moodle):hover {
 }
 
 .curso-imagen-caja {
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   height: 240px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
 }
 
 .curso-ficha {
   margin-top: 20px;
-  background: #111827;
+  background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
   color: #ffffff;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 22px 24px;
+  box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.35);
 }
 
 .curso-ficha-grid {
@@ -515,8 +548,10 @@ a:not(.btn-moodle):hover {
     height: 200px;
   }
 
-  .acordeon-cuerpo {
-    padding: 0 16px 16px 18px;
+  .acordeon-cuerpo,
+  .acordeon-item.abierto .acordeon-cuerpo {
+    padding-left: 18px;
+    padding-right: 16px;
   }
 
   .acordeon-img {
