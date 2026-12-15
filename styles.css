@@ -1,1 +1,118 @@
+CSS
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.encabezado {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.barra-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #1f2937;
+}
+
+.btn-moodle {
+  background: #1d4ed8;
+  color: #ffffff !important;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.portada {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.portada h1 {
+  margin-bottom: 10px;
+}
+
+.controles {
+  display: flex;
+  gap: 10px;
+  margin: 24px 0 18px;
+  flex-wrap: wrap;
+}
+
+.filtro {
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filtro.activo {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.grilla-cursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.etiqueta {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #1d4ed8;
+}
+
+.enlace-curso {
+  text-decoration: none;
+  color: #1d4ed8;
+  font-weight: bold;
+}
