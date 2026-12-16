@@ -340,8 +340,10 @@ a:not(.btn-moodle):hover {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
+  margin: 0;
+  padding: 4px 0;
   list-style: none;
-  background: #ffffff;
+  background-color: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.22);
@@ -357,19 +359,15 @@ a:not(.btn-moodle):hover {
 .selector-opcion {
   padding: 10px 12px;
   color: #111827;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
   cursor: pointer;
-  border-bottom: 1px solid #f1f5f9;
   transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.selector-opcion:last-child {
-  border-bottom: none;
 }
 
 .selector-opcion:hover,
 .selector-opcion.seleccionada {
-  background: #eff6ff;
+  background-color: #eff6ff;
   color: #1d4ed8;
   font-weight: bold;
 }
