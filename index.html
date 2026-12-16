@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 </head>
 <body>
   <header class="encabezado">
@@ -57,11 +56,20 @@
           <input type="email" id="pre-correo" name="correo" placeholder="nombre@correo.com" required>
         </div>
 
-        <div class="campo-pre">
-          <label for="pre-programa">Programa de interés</label>
-          <select id="pre-programa" name="programa" required>
-            <option value="">Selecciona uno</option>
-          </select>
+        <div class="campo-pre selector-custom" id="selector-programa-custom">
+          <label for="btn-programa-trigger">Programa de interés</label>
+          <input type="hidden" id="pre-programa" name="programa" required>
+          <button
+            type="button"
+            id="btn-programa-trigger"
+            class="selector-trigger"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+          >
+            <span id="texto-programa-seleccionado">Selecciona uno</span>
+            <span class="selector-flecha" aria-hidden="true">▾</span>
+          </button>
+          <ul id="lista-opciones-programa" class="selector-menu" role="listbox"></ul>
         </div>
 
         <div class="preinscripcion-acciones">
