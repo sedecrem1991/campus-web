@@ -276,59 +276,50 @@ a:not(.btn-moodle):hover {
   color: #eff6ff;
 }
 
-.campo-pre input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #111827;
-  font-family: inherit;
-  font-size: 0.9rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.campo-pre input:focus {
-  outline: none;
-  border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
-}
-
-/* Modificación estética de la lista de Programa de interés */
-.selector-custom {
-  position: relative;
-}
-
+/* Mismo aspecto en cuadros de texto y lista desplegable */
+.campo-pre input,
+.campo-pre select,
 .selector-trigger {
   width: 100%;
-  padding: 10px 12px;
+  height: 40px;
+  padding: 0 12px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
-  background: #ffffff;
+  background-color: #ffffff;
   color: #111827;
   font-family: inherit;
   font-size: 0.9rem;
-  text-align: left;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+  line-height: 1.2;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.selector-trigger span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
+.campo-pre input:focus,
+.campo-pre select:focus,
 .selector-trigger:hover,
 .selector-trigger:focus,
 .selector-custom.abierto .selector-trigger {
   outline: none;
   border-color: #1d4ed8;
   box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+}
+
+.selector-custom {
+  position: relative;
+}
+
+.selector-trigger {
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.selector-trigger span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .selector-flecha {
@@ -384,7 +375,8 @@ a:not(.btn-moodle):hover {
 }
 
 .btn-preinscribir {
-  padding: 10px 16px;
+  height: 40px;
+  padding: 0 16px;
   border: none;
   border-radius: 6px;
   background: #0284c7;
@@ -394,6 +386,9 @@ a:not(.btn-moodle):hover {
   font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
