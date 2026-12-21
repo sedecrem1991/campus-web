@@ -6,6 +6,10 @@ const botonesFiltro = document.querySelectorAll(".filtro");
 const enlaceSuperior = document.getElementById("btn-moodle-top");
 const enlaceFooter = document.getElementById("btn-moodle-footer");
 const selectPrograma = document.getElementById("pre-programa");
+const selectorCustom = document.getElementById("selector-programa-custom");
+const btnProgramaTrigger = document.getElementById("btn-programa-trigger");
+const textoProgramaSeleccionado = document.getElementById("texto-programa-seleccionado");
+const listaOpcionesPrograma = document.getElementById("lista-opciones-programa");
 const formPreinscripcion = document.getElementById("form-preinscripcion");
 
 if (enlaceSuperior) {
@@ -16,6 +20,14 @@ if (enlaceFooter) {
 }
 
 let cursos = [];
+
+function cerrarSelectorPrograma() {
+  if (!selectorCustom || !btnProgramaTrigger) {
+    return;
+  }
+  selectorCustom.classList.remove("abierto");
+  btnProgramaTrigger.setAttribute("aria-expanded", "false");
+}
 
 function mostrarCursos(categoriaSeleccionada) {
   contenedorCursos.innerHTML = "";
@@ -45,18 +57,57 @@ function mostrarCursos(categoriaSeleccionada) {
 }
 
 function cargarSelectorCursos() {
-  if (!selectPrograma) {
+  if (!listaOpcionesPrograma || !selectPrograma || !textoProgramaSeleccionado) {
     return;
   }
 
-  selectPrograma.innerHTML = '<option value="">Selecciona uno</option>';
+  listaOpcionesPrograma.innerHTML = "";
+  selectPrograma.value = "";
+  textoProgramaSeleccionado.textContent = "Selecciona uno";
 
   for (let i = 0; i < cursos.length; i++) {
-    const opcion = document.createElement("option");
-    opcion.value = cursos[i].id;
-    opcion.textContent = `${cursos[i].titulo} (${cursos[i].categoria})`;
-    selectPrograma.appendChild(opcion);
+    const curso = cursos[i];
+    const item = document.createElement("li");
+    item.className = "selector-opcion";
+    item.setAttribute("role", "option");
+    item.setAttribute("data-value", curso.id);
+    item.textContent = `${curso.titulo} (${curso.categoria})`;
+
+    item.addEventListener("click", function () {
+      selectPrograma.value = curso.id;
+      textoProgramaSeleccionado.textContent = `${curso.titulo} (${curso.categoria})`;
+
+      const opciones = listaOpcionesPrograma.querySelectorAll(".selector-opcion");
+      for (let j = 0; j < opciones.length; j++) {
+        opciones[j].classList.remove("seleccionada");
+      }
+      this.classList.add("seleccionada");
+
+      cerrarSelectorPrograma();
+    });
+
+    listaOpcionesPrograma.appendChild(item);
   }
+}
+
+if (btnProgramaTrigger && selectorCustom) {
+  btnProgramaTrigger.addEventListener("click", function (evento) {
+    evento.stopPropagation();
+    const estaAbierto = selectorCustom.classList.toggle("abierto");
+    btnProgramaTrigger.setAttribute("aria-expanded", estaAbierto ? "true" : "false");
+  });
+
+  document.addEventListener("click", function (evento) {
+    if (!selectorCustom.contains(evento.target)) {
+      cerrarSelectorPrograma();
+    }
+  });
+
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") {
+      cerrarSelectorPrograma();
+    }
+  });
 }
 
 if (formPreinscripcion) {
@@ -67,6 +118,15 @@ if (formPreinscripcion) {
     const telefono = document.getElementById("pre-telefono").value.trim();
     const correo = document.getElementById("pre-correo").value.trim();
     const cursoIdSeleccionado = selectPrograma ? selectPrograma.value : "";
+
+    if (!cursoIdSeleccionado) {
+      if (selectorCustom && btnProgramaTrigger) {
+        selectorCustom.classList.add("abierto");
+        btnProgramaTrigger.setAttribute("aria-expanded", "true");
+        btnProgramaTrigger.focus();
+      }
+      return;
+    }
 
     let tituloPrograma = cursoIdSeleccionado;
     for (let i = 0; i < cursos.length; i++) {
