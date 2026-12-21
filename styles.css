@@ -6,7 +6,7 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
   background-color: #f0f4fa;
   color: #111827;
   line-height: 1.55;
@@ -474,3 +474,279 @@ a:not(.btn-moodle):hover {
   align-items: center;
   padding: 16px 18px;
   background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
+}
+
+.fila-programa:last-child {
+  border-bottom: none;
+}
+
+.fila-programa:hover {
+  background: #f8fafc;
+  border-left-color: #1d4ed8;
+}
+
+.fila-numero {
+  font-size: 0.95rem;
+}
+
+.etiqueta {
+  font-size: 0.8rem;
+}
+
+.fila-programa h3 {
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin: 2px 0;
+}
+
+.fila-programa p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* Acordeón vertical dentro de la ruta de aprendizaje */
+.acordeon-item {
+  border-bottom: 1px solid #e5e7eb;
+  border-left: 3px solid transparent;
+  background: #ffffff;
+  transition: border-left-color 0.2s ease;
+}
+
+.acordeon-item:last-child {
+  border-bottom: none;
+}
+
+.acordeon-item.abierto {
+  border-left-color: #1d4ed8;
+}
+
+.acordeon-encabezado {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.acordeon-encabezado:hover {
+  background: #f8fafc;
+}
+
+.acordeon-titulo-grupo strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin-bottom: 2px;
+}
+
+.acordeon-titulo-grupo small {
+  display: block;
+  font-size: 0.88rem;
+  color: #4b5563;
+  font-weight: normal;
+}
+
+.acordeon-icono {
+  font-size: 1.3rem;
+  width: 24px;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.acordeon-item.abierto .acordeon-icono {
+  transform: rotate(180deg);
+}
+
+.acordeon-cuerpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  padding: 0 18px 0 70px;
+  background: #f8fafc;
+  border-top: 0 solid transparent;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease, border-top-color 0.2s ease;
+}
+
+.acordeon-cuerpo > div {
+  overflow: hidden;
+}
+
+.acordeon-item.abierto .acordeon-cuerpo {
+  grid-template-rows: 1fr;
+  padding: 0 18px 18px 70px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.acordeon-contenido {
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.acordeon-img {
+  height: 100px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.acordeon-contenido p {
+  font-size: 0.92rem;
+  color: #374151;
+}
+
+/* Detalle del curso (curso.html) */
+.curso-hero {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 28px;
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+}
+
+.curso-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.2fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.curso-hero h2 {
+  font-size: 1.85rem;
+  color: #1f2937;
+  margin: 6px 0 10px;
+  line-height: 1.2;
+}
+
+.curso-acciones {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.curso-imagen-caja {
+  border-radius: 6px;
+  overflow: hidden;
+  height: 240px;
+  border: 1px solid #e2e8f0;
+}
+
+.curso-ficha {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 22px 24px;
+  box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.35);
+}
+
+.curso-ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.ficha-etiqueta {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.curso-ficha strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.curso-ficha p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+/* Pie de página */
+.pie-pagina {
+  margin-top: 40px;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 28px 0;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.footer-marca {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.footer-texto,
+.footer-contacto p {
+  color: #cbd5e1;
+}
+
+.footer-enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Adaptabilidad en pantallas pequeñas */
+@media (max-width: 960px) {
+  .preinscripcion-grid,
+  .preinscripcion-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-preinscribir {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .carrusel-ventana {
+    height: 280px;
+  }
+
+  .ruta-programas,
+  .curso-hero-grid,
+  .acordeon-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .curso-imagen-caja {
+    height: 200px;
+  }
+
+  .acordeon-cuerpo,
+  .acordeon-item.abierto .acordeon-cuerpo {
+    padding-left: 18px;
+    padding-right: 16px;
+  }
+
+  .acordeon-img {
+    height: 150px;
+  }
+}
