@@ -12,6 +12,10 @@ const textoProgramaSeleccionado = document.getElementById("texto-programa-selecc
 const listaOpcionesPrograma = document.getElementById("lista-opciones-programa");
 const formPreinscripcion = document.getElementById("form-preinscripcion");
 
+const modalPrivacidad = document.getElementById("modal-privacidad");
+const btnCancelarPrivacidad = document.getElementById("btn-cancelar-privacidad");
+const btnAceptarPrivacidad = document.getElementById("btn-aceptar-privacidad");
+
 if (enlaceSuperior) {
   enlaceSuperior.href = URL_MOODLE;
 }
@@ -20,6 +24,7 @@ if (enlaceFooter) {
 }
 
 let cursos = [];
+let urlWhatsAppPendiente = "";
 
 function cerrarSelectorPrograma() {
   if (!selectorCustom || !btnProgramaTrigger) {
@@ -27,6 +32,14 @@ function cerrarSelectorPrograma() {
   }
   selectorCustom.classList.remove("abierto");
   btnProgramaTrigger.setAttribute("aria-expanded", "false");
+}
+
+function cerrarModalPrivacidad() {
+  if (!modalPrivacidad) {
+    return;
+  }
+  modalPrivacidad.hidden = true;
+  urlWhatsAppPendiente = "";
 }
 
 function mostrarCursos(categoriaSeleccionada) {
@@ -106,11 +119,35 @@ if (btnProgramaTrigger && selectorCustom) {
       cerrarSelectorPrograma();
     }
   });
+}
 
-  document.addEventListener("keydown", function (evento) {
-    if (evento.key === "Escape") {
-      cerrarSelectorPrograma();
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") {
+    cerrarSelectorPrograma();
+    cerrarModalPrivacidad();
+  }
+});
+
+if (btnCancelarPrivacidad) {
+  btnCancelarPrivacidad.addEventListener("click", cerrarModalPrivacidad);
+}
+
+if (modalPrivacidad) {
+  modalPrivacidad.addEventListener("click", function (evento) {
+    if (evento.target === modalPrivacidad) {
+      cerrarModalPrivacidad();
     }
+  });
+}
+
+if (btnAceptarPrivacidad) {
+  btnAceptarPrivacidad.addEventListener("click", function () {
+    if (!urlWhatsAppPendiente) {
+      return;
+    }
+    const destino = urlWhatsAppPendiente;
+    cerrarModalPrivacidad();
+    window.open(destino, "_blank", "noopener");
   });
 }
 
@@ -148,8 +185,16 @@ if (formPreinscripcion) {
       "• Programa: " + tituloPrograma + "\n" +
       "• ID programa: " + cursoIdSeleccionado;
 
-    const urlWhatsApp = `https://wa.me/${WHATSAPP_DESTINO}?text=${encodeURIComponent(textoMensaje)}`;
-    window.open(urlWhatsApp, "_blank", "noopener");
+    urlWhatsAppPendiente = `https://wa.me/${WHATSAPP_DESTINO}?text=${encodeURIComponent(textoMensaje)}`;
+
+    if (modalPrivacidad) {
+      modalPrivacidad.hidden = false;
+      if (btnAceptarPrivacidad) {
+        btnAceptarPrivacidad.focus();
+      }
+    } else {
+      window.open(urlWhatsAppPendiente, "_blank", "noopener");
+    }
   });
 }
 
