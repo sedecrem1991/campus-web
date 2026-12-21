@@ -30,6 +30,10 @@ function cerrarSelectorPrograma() {
 }
 
 function mostrarCursos(categoriaSeleccionada) {
+  if (!contenedorCursos) {
+    return;
+  }
+
   contenedorCursos.innerHTML = "";
   let contadorVisible = 0;
 
@@ -159,18 +163,22 @@ for (let i = 0; i < botonesFiltro.length; i++) {
   });
 }
 
-fetch("./cursos.json")
-  .then(function (respuesta) {
-    return respuesta.json();
-  })
-  .then(function (datos) {
-    cursos = datos;
-    mostrarCursos("Todos");
-    cargarSelectorCursos();
-  })
-  .catch(function () {
-    contenedorCursos.innerHTML = "<p>No se pudo cargar el catálogo de cursos.</p>";
-  });
+if (contenedorCursos || listaOpcionesPrograma) {
+  fetch("./cursos.json")
+    .then(function (respuesta) {
+      return respuesta.json();
+    })
+    .then(function (datos) {
+      cursos = datos;
+      mostrarCursos("Todos");
+      cargarSelectorCursos();
+    })
+    .catch(function () {
+      if (contenedorCursos) {
+        contenedorCursos.innerHTML = "<p>No se pudo cargar el catálogo de cursos.</p>";
+      }
+    });
+}
 
 // CARRUSEL
 const diapositivas = [
@@ -193,68 +201,70 @@ const puntosContenedor = document.getElementById("carrusel-puntos");
 const btnPrev = document.getElementById("carrusel-prev");
 const btnNext = document.getElementById("carrusel-next");
 
-const TIEMPO_CARRUSEL = 4500;
-let indiceActual = 0;
-let temporizadorCarrusel = null;
+if (pista && puntosContenedor && btnPrev && btnNext) {
+  const TIEMPO_CARRUSEL = 4500;
+  let indiceActual = 0;
+  let temporizadorCarrusel = null;
 
-function iniciarAutoAvance() {
-  clearInterval(temporizadorCarrusel);
-  temporizadorCarrusel = setInterval(function () {
-    irADiapositiva(indiceActual + 1);
-  }, TIEMPO_CARRUSEL);
-}
-
-for (let i = 0; i < diapositivas.length; i++) {
-  const slide = document.createElement("div");
-  slide.className = "carrusel-slide";
-  slide.innerHTML = `
-    <img src="${diapositivas[i].imagen}" alt="${diapositivas[i].texto}">
-    <div class="carrusel-caption">${diapositivas[i].texto}</div>
-  `;
-  pista.appendChild(slide);
-
-  const punto = document.createElement("button");
-  punto.type = "button";
-  punto.className = i === 0 ? "carrusel-punto activo" : "carrusel-punto";
-  punto.setAttribute("aria-label", `Ir a imagen ${i + 1}`);
-  punto.addEventListener("click", function () {
-    irADiapositiva(i);
-  });
-  puntosContenedor.appendChild(punto);
-}
-
-function irADiapositiva(nuevoIndice) {
-  if (nuevoIndice < 0) {
-    indiceActual = diapositivas.length - 1;
-  } else if (nuevoIndice >= diapositivas.length) {
-    indiceActual = 0;
-  } else {
-    indiceActual = nuevoIndice;
+  function iniciarAutoAvance() {
+    clearInterval(temporizadorCarrusel);
+    temporizadorCarrusel = setInterval(function () {
+      irADiapositiva(indiceActual + 1);
+    }, TIEMPO_CARRUSEL);
   }
 
-  pista.style.transform = `translateX(-${indiceActual * 100}%)`;
+  for (let i = 0; i < diapositivas.length; i++) {
+    const slide = document.createElement("div");
+    slide.className = "carrusel-slide";
+    slide.innerHTML = `
+      <img src="${diapositivas[i].imagen}" alt="${diapositivas[i].texto}">
+      <div class="carrusel-caption">${diapositivas[i].texto}</div>
+    `;
+    pista.appendChild(slide);
 
-  const puntos = document.querySelectorAll(".carrusel-punto");
-  for (let i = 0; i < puntos.length; i++) {
-    if (i === indiceActual) {
-      puntos[i].classList.add("activo");
+    const punto = document.createElement("button");
+    punto.type = "button";
+    punto.className = i === 0 ? "carrusel-punto activo" : "carrusel-punto";
+    punto.setAttribute("aria-label", `Ir a imagen ${i + 1}`);
+    punto.addEventListener("click", function () {
+      irADiapositiva(i);
+    });
+    puntosContenedor.appendChild(punto);
+  }
+
+  function irADiapositiva(nuevoIndice) {
+    if (nuevoIndice < 0) {
+      indiceActual = diapositivas.length - 1;
+    } else if (nuevoIndice >= diapositivas.length) {
+      indiceActual = 0;
     } else {
-      puntos[i].classList.remove("activo");
+      indiceActual = nuevoIndice;
     }
+
+    pista.style.transform = `translateX(-${indiceActual * 100}%)`;
+
+    const puntos = document.querySelectorAll(".carrusel-punto");
+    for (let i = 0; i < puntos.length; i++) {
+      if (i === indiceActual) {
+        puntos[i].classList.add("activo");
+      } else {
+        puntos[i].classList.remove("activo");
+      }
+    }
+
+    iniciarAutoAvance();
   }
+
+  btnPrev.addEventListener("click", function () {
+    irADiapositiva(indiceActual - 1);
+  });
+
+  btnNext.addEventListener("click", function () {
+    irADiapositiva(indiceActual + 1);
+  });
 
   iniciarAutoAvance();
 }
-
-btnPrev.addEventListener("click", function () {
-  irADiapositiva(indiceActual - 1);
-});
-
-btnNext.addEventListener("click", function () {
-  irADiapositiva(indiceActual + 1);
-});
-
-iniciarAutoAvance();
 
 const spanAnio = document.getElementById("anio-actual");
 if (spanAnio) {
